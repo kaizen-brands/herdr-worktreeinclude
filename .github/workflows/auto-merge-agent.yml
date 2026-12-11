@@ -1,6 +1,6 @@
 # GENERATED STUB — do not hand-edit.
 # Regenerate with `pnpm build:workflow-contract`.
-# Body: kaizen-brands/code-factory/.github/workflows/run-code-factory.yml@9c0a86305e380e4cee199ac85490917d7a017558
+# Body: kaizen-brands/code-factory/.github/workflows/run-code-factory.yml@c4481a0c0685c04de09799a5a49c43c6a37f90df
 # Contract: src/workflow-contract.mjs WORKFLOW_SPECS['auto-merge-agent']
 # Produces check context: enable-auto-merge / run
 # Per-repo variance: on
@@ -50,5 +50,6 @@ jobs:
     concurrency:
       group: code-factory-gate-${{ github.repository }}-${{ github.event.pull_request && 'pr' || 'signal' }}-${{ github.event.pull_request.head.sha || github.event.check_run.head_sha || github.event.check_suite.head_sha || github.event.workflow_run.head_sha || github.event.sha || github.run_id }}
       cancel-in-progress: false
-    uses: kaizen-brands/code-factory/.github/workflows/run-code-factory.yml@9c0a86305e380e4cee199ac85490917d7a017558
-    secrets: inherit
+    uses: kaizen-brands/code-factory/.github/workflows/run-code-factory.yml@c4481a0c0685c04de09799a5a49c43c6a37f90df
+    secrets:
+      KAIZEN_BRANDS_AGENTS_APP_PRIVATE_KEY: ${{ secrets.KAIZEN_BRANDS_AGENTS_APP_PRIVATE_KEY }}
